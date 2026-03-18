@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08 非同期処理：Promise, Fetch, async/await - Modern JavaScript Textbook</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/main.js" defer></script>
+</head>
+
+<body class="lesson-view">
+    <main class="lesson-page">
+        <header>
+            <h1 class="glow-text">08. 非同期処理 <span class="subtitle">待機とデータのやり取り</span></h1>
+        </header>
+
+        <section class="lesson-content">
+            <p>外部サーバーから情報を取得したり、時間がかかる処理を待ったりするための「非同期」という仕組みを学びます。</p>
+
+            <h2>1. なぜ非同期が必要か？</h2>
+            <p>JavaScriptは基本的に一行ずつ実行されますが、データの取得（通信）などは一瞬では終わりません。その間、画面がフリーズするのを防ぐために非同期処理が使われます。</p>
+
+            <h2>2. Fetch：インターネットからデータを取得</h2>
+            <p>APIなどから情報を持ってくるための、現代の標準的な方法です。</p>
+            <pre><code>fetch('https://api.example.com/data')
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('失敗:', error));</code></pre>
+
+            <h2>3. async / await：同期のように書く</h2>
+            <p>非同期処理を、まるで普通のコードのように読みやすく書くための最新の構文です。</p>
+            <pre><code>const getData = async () => {
+  try {
+    const response = await fetch('https://api.example.com/data');
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error('エラー発生:', error);
+  }
+};
+
+getData();</code></pre>
+
+            <div class="note text-important">
+                <p><strong>重要：</strong> <code>await</code> を使う関数には、必ず <strong><code>async</code></strong>
+                    をつける必要があります。セットで覚えましょう！</p>
+            </div>
+
+            <div class="success-box"
+                style="border: 2px solid var(--clr-success); padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <p class="text-success"><strong>Final Goal:</strong> これで、世界中のWeb APIから情報を集め、自分だけの動的なアプリを作れる準備が整いました！</p>
+            </div>
+
+            <a href="../index.html" class="back-link">← 目次に戻る</a>
+            <a href="07-dom.html" class="back-link" style="margin-left: 20px;">← 前へ</a>
+            <a href="09-libraries.html" class="btn" style="float: right; margin-top: 30px;">Next: 最終章へ →</a>
+        </section>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 JavaScript Learning Project.</p>
+        </footer>
+    </main>
+</body>
+
+</html>

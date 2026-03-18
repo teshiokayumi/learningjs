@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 中級2：配列の高度な操作 - Modern JavaScript Textbook</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/main.js" defer></script>
+</head>
+
+<body class="lesson-view">
+    <main class="lesson-page">
+        <header>
+            <h1 class="glow-text">06. 中級2 <span class="subtitle">配列・オブジェクトの高度な操作</span></h1>
+        </header>
+
+        <section class="lesson-content">
+            <p>JavaScriptの真の力を引き出す、配列に対する強力なメソッドを学びます。データを「加工」するプロになりましょう。</p>
+
+            <h2>1. map：すべての要素を加工する</h2>
+            <p>元の配列から新しい配列を作ります。</p>
+            <pre><code>const numbers = [1, 2, 3];
+const doubled = numbers.map(n => n * 2);
+console.log(doubled); // [2, 4, 6]</code></pre>
+
+            <h2>2. filter：条件に合うものだけ抽出</h2>
+            <p>特定の条件を満たす要素だけで新しい配列を作ります。</p>
+            <pre><code>const ages = [12, 18, 25, 30];
+const adults = ages.filter(age => age >= 20);
+console.log(adults); // [25, 30]</code></pre>
+
+            <div class="note">
+                <p class="text-info"><strong>Tip:</strong> <code>map</code> や <code>filter</code>
+                    は元の配列を壊さない（不変性）ため、非常に安全で好まれる手法です。</p>
+            </div>
+
+            <h2>3. 分割代入：中身をサッと取り出す</h2>
+            <p>オブジェクトや配列の中から、必要な値だけをスマートに取り出せます。</p>
+            <pre><code>const user = { name: 'Bob', age: 25, city: 'Tokyo' };
+
+// これだけで変数が作れます
+const { name, age } = user;
+console.log(name, age); // 'Bob' 25</code></pre>
+
+            <div class="success-box"
+                style="border: 2px solid var(--clr-success); padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <p class="text-success"><strong>Check:</strong> これらのメソッドを組み合わせると、複雑なデータ処理も驚くほど短く書けるようになります！</p>
+            </div>
+
+            <a href="../index.html" class="back-link">← 目次に戻る</a>
+            <a href="05-intermediate1.html" class="back-link" style="margin-left: 20px;">← 前へ</a>
+            <a href="07-dom.html" class="btn" style="float: right; margin-top: 30px;">Next: DOM操作 →</a>
+        </section>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 JavaScript Learning Project.</p>
+        </footer>
+    </main>
+</body>
+
+</html>

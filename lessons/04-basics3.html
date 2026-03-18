@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 基礎3：ループ処理 - Modern JavaScript Textbook</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/main.js" defer></script>
+</head>
+
+<body class="lesson-view">
+    <main class="lesson-page">
+        <header>
+            <h1 class="glow-text">04. 基礎3 <span class="subtitle">ループ処理（繰り返し）</span></h1>
+        </header>
+
+        <section class="lesson-content">
+            <p>同じ作業を100回、1000回と繰り返すのはコンピュータの得意技です。効率的なコードを書くための必須知識です。</p>
+
+            <h2>1. for文：回数を指定して繰り返す</h2>
+            <p>「何回繰り返すか」が決まっている場合に最もよく使われる方法です。</p>
+            <pre><code>for (let i = 0; i < 5; i++) {
+  console.log(`${i + 1}回目の挨拶：こんにちは！`);
+}</code></pre>
+
+            <div class="note">
+                <p class="text-info"><strong>解説：</strong> <code>let i = 0</code> で開始値を決め、<code>i < 5</code>
+                    が正しい間だけ繰り返し、<code>i++</code> で毎回1ずつ増やしています。</p>
+            </div>
+
+            <h2>2. for...of：配列の中身を順に取り出す</h2>
+            <p>配列（データのリスト）に入っているものを、一つずつ処理したい時に便利です。</p>
+            <pre><code>const colors = ['赤', '青', '緑', '黄'];
+
+for (const color of colors) {
+  console.log(`色：${color}`);
+}</code></pre>
+
+            <h2>3. while文：条件が満たされるまで繰り返す</h2>
+            <p>回数ではなく、「ある状態」になるまで続けたい時に使います。</p>
+            <pre><code>let count = 0;
+while (count < 3) {
+  console.log('まだ続けます');
+  count++;
+}</code></pre>
+
+            <div class="note text-important">
+                <p><strong>🚨 無限ループに注意！</strong> 条件がいつまでも false
+                    にならないと、一生繰り返されてブラウザがフリーズしてしまいます。必ずループが終わるような仕組み（カウントアップなど）を入れましょう。</p>
+            </div>
+
+            <div class="success-box"
+                style="border: 2px solid var(--clr-success); padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <p class="text-success"><strong>Next Step:</strong> ループをマスターすれば、大量のデータを一気に加工したり、複雑な計算を自動化したりできるようになります！
+                </p>
+            </div>
+
+            <a href="../index.html" class="back-link">← 目次に戻る</a>
+            <a href="03-basics2.html" class="back-link" style="margin-left: 20px;">← 前へ</a>
+            <a href="05-intermediate1.html" class="btn" style="float: right; margin-top: 30px;">Next: 中級1 →</a>
+        </section>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 JavaScript Learning Project.</p>
+        </footer>
+    </main>
+</body>
+
+</html>

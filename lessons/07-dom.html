@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 DOM操作 - Modern JavaScript Textbook</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <script src="../scripts/main.js" defer></script>
+</head>
+
+<body class="lesson-view">
+  <main class="lesson-page">
+    <header>
+      <h1 class="glow-text">07. DOM操作 <span class="subtitle">HTMLを操る、JSの真髄</span></h1>
+    </header>
+
+    <section class="lesson-content">
+      <p>DOM（Document Object Model）は、HTMLの各要素をJavaScriptから操作するための「架け橋」です。</p>
+
+      <h2>1. 要素を取得する</h2>
+      <p>まずは、HTMLの中の「どの要素」を操作したいか指定する必要があります。</p>
+      <pre><code>const title = document.querySelector('#main-title'); // IDで取得
+const buttons = document.querySelectorAll('.btn'); // クラスで全て取得</code></pre>
+
+      <h2>2. 要素を変更する</h2>
+      <p>取得した要素のテキストやCSS、属性を書き換えます。</p>
+      <pre><code>title.textContent = 'Hello, JS World!';
+title.style.color = '#ff007f'; // 文字色を変更
+title.classList.add('active'); // クラスを追加</code></pre>
+
+      <div class="note">
+        <p class="text-important"><strong>重要：</strong> HTMLを書き換える際は、<code>innerHTML</code> よりも <code>textContent</code>
+          を使う方が安全です。意図しないスクリプトが実行されるのを防ぎます。</p>
+      </div>
+
+      <h2>3. イベントを待つ</h2>
+      <p>「クリックされた時」「キーが押された時」に、何かを実行させます。</p>
+      <pre><code>button.addEventListener('click', () => {
+  alert('ボタンがクリックされました！');
+});</code></pre>
+
+      <div class="success-box"
+        style="border: 2px solid var(--clr-success); padding: 20px; border-radius: 10px; margin-top: 30px;">
+        <p class="text-success"><strong>Check:</strong> これで、今まで学んだ論理演算や変数と組み合わせて、インタラクティブなUIが作れるようになります！</p>
+      </div>
+
+      <a href="../index.html" class="back-link">← 目次に戻る</a>
+    </section>
+
+    <footer class="main-footer">
+      <p>&copy; 2026 JavaScript Learning Project.</p>
+    </footer>
+  </main>
+</body>
+
+</html>

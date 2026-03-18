@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 中級1：関数・アロー関数・スコープ - Modern JavaScript Textbook</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <script src="../scripts/main.js" defer></script>
+</head>
+
+<body class="lesson-view">
+    <main class="lesson-page">
+        <header>
+            <h1 class="glow-text">05. 中級1 <span class="subtitle">関数・アロー関数・スコープ</span></h1>
+        </header>
+
+        <section class="lesson-content">
+            <p>コードを「部品化」して再利用しやすくするための、最も重要な概念の一つです。</p>
+
+            <h2>1. 関数の基本：処理をまとめる</h2>
+            <p>同じような処理を何度も書く代わりに、名前にまとめて呼び出せます。</p>
+            <pre><code>function greet(name) {
+  return `こんにちは、${name}さん！`;
+}
+
+console.log(greet('田中'));</code></pre>
+
+            <h2>2. アロー関数：短く書く</h2>
+            <p>現代のJavaScriptで主流の書き方です。<code>function</code> というキーワードを省けます。</p>
+            <pre><code>const add = (a, b) => a + b;
+console.log(add(10, 20)); // 30</code></pre>
+
+            <div class="note">
+                <p class="text-info"><strong>Point:</strong> 処理が一行だけの場合は、<code>return</code> も省略できるのがアロー関数の便利なところです。</p>
+            </div>
+
+            <h2>3. スコープ：変数の「見える」範囲</h2>
+            <p>どこで宣言したかによって、その変数が使える場所が決まります。</p>
+            <pre><code>const globalVal = 'どこでも使える';
+
+const myFunc = () => {
+  const localVal = '関数の中だけ';
+  console.log(globalVal); // OK
+}
+
+// console.log(localVal); // ここではエラーになります</code></pre>
+
+            <div class="note text-important">
+                <p><strong>重要：</strong> 変数の影響範囲（スコープ）を最小限に保つことが、バグの少ない綺麗なコードを書くコツです。極力 <strong>const</strong> を使いましょう。
+                </p>
+            </div>
+
+            <div class="success-box"
+                style="border: 2px solid var(--clr-success); padding: 20px; border-radius: 10px; margin-top: 30px;">
+                <p class="text-success"><strong>Next Skill:</strong> 関数をマスターすれば、より大規模で整理されたプログラムが書けるようになります！</p>
+            </div>
+
+            <a href="../index.html" class="back-link">← 目次に戻る</a>
+            <a href="04-basics3.html" class="back-link" style="margin-left: 20px;">← 前へ</a>
+            <a href="06-intermediate2.html" class="btn" style="float: right; margin-top: 30px;">Next: 中級2 →</a>
+        </section>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 JavaScript Learning Project.</p>
+        </footer>
+    </main>
+</body>
+
+</html>

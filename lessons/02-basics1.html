@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 基礎1：変数とデータ型 - Modern JavaScript Textbook</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <script src="../scripts/main.js" defer></script>
+</head>
+
+<body class="lesson-view">
+  <main class="lesson-page">
+    <header>
+      <h1 class="glow-text">02. 基礎1 <span class="subtitle">変数、データ型、そして演算</span></h1>
+    </header>
+
+    <section class="lesson-content">
+      <h2>1. 変数：情報を入れる箱</h2>
+      <p>JavaScriptで情報を扱うには、まず「変数（へんすう）」という名の箱に名前をつけて保存します。</p>
+      <pre><code>let age = 20; // 変更可能な変数
+const name = 'Alice'; // 変更できない定数（基本はこっちを使おう！）
+var oldVar = 1; // 昔の古い書き方。今は使いません。</code></pre>
+
+      <div class="note">
+        <p class="text-important"><strong>重要：</strong> 可能な限り <strong>const</strong> を使い、どうしても値を書き換える必要があるときだけ
+          <strong>let</strong> を使いましょう。これにより、プログラムの意図が明確になります。
+        </p>
+      </div>
+
+      <h2>2. データ型：情報の種類</h2>
+      <p>箱に入れる「中身」にも種類があります。</p>
+      <ul>
+        <li><strong>Number:</strong> 数値 (1, 3.14)</li>
+        <li><strong>String:</strong> 文字列 ("こんにちは", 'Hello')</li>
+        <li><strong>Boolean:</strong> 真偽値 (true, false)</li>
+        <li><strong>Object:</strong> 複雑なデータ構造</li>
+        <li><strong>null / undefined:</strong> 空、または定義されていない</li>
+      </ul>
+
+      <h2>3. 演算：計算と連結</h2>
+      <p>数値の計算だけでなく、文字の連結も可能です。</p>
+      <pre><code>const total = 100 + 200; // 300
+const message = 'Hello' + ' JS'; // 'Hello JS'
+const greeting = `私の年齢は${age}歳です`; // テンプレートリテラル（推奨！）</code></pre>
+
+      <div class="success-box"
+        style="border: 2px solid var(--clr-success); padding: 20px; border-radius: 10px; margin-top: 30px;">
+        <p class="text-success"><strong>Check:</strong> 変数に値を代入して、<code>console.log()</code>
+          で表示してみましょう！それがプログラマーとしての第一歩です。</p>
+      </div>
+
+      <a href="../index.html" class="back-link">← 目次に戻る</a>
+      <a href="01-intro.html" class="back-link" style="margin-left: 20px;">← 前へ</a>
+      <a href="03-basics2.html" class="btn" style="float: right; margin-top: 30px;">Next: 基礎2 →</a>
+    </section>
+
+    <footer class="main-footer">
+      <p>&copy; 2026 JavaScript Learning Project.</p>
+    </footer>
+  </main>
+</body>
+
+</html>

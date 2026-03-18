@@ -1,0 +1,299 @@
+:root {
+  --bg-color: #fdfdfd;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --accent-color: #fce4ec;
+  /* 背景PNGから着想した淡いピンク */
+  --accent-deep: #ff85a2;
+  --white-glass: rgba(255, 255, 255, 0.7);
+  --border-glass: rgba(255, 255, 255, 0.3);
+
+  /* 重要度別カラー */
+  --clr-important: #e63946;
+  /* 赤：重要な警告・エラー・必須項目 */
+  --clr-success: #2a9d8f;
+  /* 緑：成功・正解・Tip */
+  --clr-info: #457b9d;
+  /* 青：情報・補足・リンク */
+  --clr-highlight: #ff007f;
+  /* 派手なピンク：最重要項目 */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body.home {
+  background-image: url('../background_light_pink.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 240, 245, 0.2) 100%);
+  z-index: -1;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 60px 0;
+  margin-bottom: 40px;
+}
+
+.glow-text {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  text-shadow: 0 0 20px rgba(255, 133, 162, 0.3);
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--clr-highlight);
+  display: block;
+  margin-top: 5px;
+}
+
+.description {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Curriculum Grid */
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.curriculum-card {
+  background: var(--white-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 30px;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.curriculum-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(255, 133, 162, 0.2);
+  border-color: rgba(255, 133, 162, 0.5);
+}
+
+.curriculum-card .step-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.05);
+  user-select: none;
+}
+
+.curriculum-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.curriculum-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+  flex-grow: 1;
+}
+
+/* Color variations */
+.curriculum-card.important h3 {
+  color: var(--clr-important);
+}
+
+.curriculum-card.success h3 {
+  color: var(--clr-success);
+}
+
+.curriculum-card.info h3 {
+  color: var(--clr-info);
+}
+
+.curriculum-card.highlight h3 {
+  color: var(--clr-highlight);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 25px;
+  background-color: var(--text-primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent-deep);
+  box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+}
+
+/* Footer */
+.main-footer {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Lesson Pages Styling */
+.lesson-page {
+  background-color: #fff;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 60px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+}
+
+.lesson-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  border-bottom: 3px solid var(--accent-color);
+  padding-bottom: 10px;
+}
+
+.lesson-page h2 {
+  font-size: 1.8rem;
+  margin: 40px 0 20px;
+  color: var(--text-primary);
+}
+
+/* 重要度別のテキストクラス */
+.text-important {
+  color: var(--clr-important);
+  font-weight: 700;
+}
+
+.text-info {
+  color: var(--clr-info);
+}
+
+.text-success {
+  color: var(--clr-success);
+}
+
+.text-highlight {
+  color: var(--clr-highlight);
+  font-weight: 700;
+}
+
+.note {
+  background-color: var(--accent-color);
+  border-left: 5px solid var(--accent-deep);
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 0 10px 10px 0;
+}
+
+code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--text-primary);
+}
+
+pre {
+  background: #1e1e1e;
+  /* より深い黒 */
+  color: #e0e0e0;
+  padding: 24px;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 25px 0;
+  position: relative;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #e0e0e0;
+  /* 明確な白系文字 */
+  display: block;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.copy-btn:hover {
+  background: var(--accent-deep);
+  border-color: transparent;
+}
+
+.copy-btn.copied {
+  background: var(--clr-success);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 40px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--accent-deep);
+}
